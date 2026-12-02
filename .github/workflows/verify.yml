@@ -5,8 +5,7 @@ name: Verify
 # pull_request runs this file from the merge commit, which the pull request
 # author can change. A self-hosted runner would execute that code on the
 # private machine, so this workflow stays on a GitHub-hosted runner.
-# push to main and workflow_dispatch are not events an outsider can fire;
-# those stay on the personal runner in verify-trusted.yml.
+# The main branch and manual checks are defined in verify-trusted.yml.
 on:
   pull_request:
     branches: [main]

@@ -1,9 +1,6 @@
 name: Verify trusted ref
 
-# Same checks as Verify, only for events an outside contributor cannot fire.
-# Do not add pull_request, pull_request_target, issues, issue_comment, or any
-# other event a fork can trigger. This job runs on the personal self-hosted
-# runner, and a pull request executes the workflow file from the merge commit.
+# Main branch and manual checks use the standard Ubuntu runner for this public repository.
 on:
   push:
     branches: [main]
@@ -20,7 +17,7 @@ jobs:
   verify:
     name: Verify trusted ref
     if: ${{ vars.PERSONAL_GITHUB_CI_ENABLED == 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
-    runs-on: [personal-official]
+    runs-on: ubuntu-latest
     container:
       image: node:22-bookworm
       options: --init --cpus 2 --memory 6g
